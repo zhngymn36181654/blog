@@ -1,45 +1,41 @@
 <head>
-        <meta charset="utf-8">
-            <%
-              var title = page.title;
+  <meta charset="utf-8">
+  <%
+    var title = page.title;
 
-              if (is_archive()){
-                title = __('archive_a');
+    if (is_archive()) {
+      title = __('archive_a');
+      if (is_month()) {
+        title += ': ' + page.year + '/' + page.month;
+      } else if (is_year()) {
+        title += ': ' + page.year;
+      }
+    } else if (is_category()) {
+      title = __('category') + ': ' + page.category;
+    } else if (is_tag()) {
+      title = __('tag') + ': ' + page.tag;
+    }
+  %>
+  <title><% if (title) { %><%= title %> | <% } %><%= config.title %></title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#4184f3">
+  <% if (theme.rss) { %>
+  <link rel="alternate" href="<%- theme.rss %>" title="<%= config.title %>" type="application/atom+xml"/>
+  <% } %>
+  <% if (theme.favicon) { %>
+  <link rel="icon" href="<%- url_for(theme.favicon) %>"/>
+  <% } %>
 
-                if (is_month()){
-                  title += ': ' + page.year + '/' + page.month;
-                } else if (is_year()){
-                  title += ': ' + page.year;
-                }
-              } else if (is_category()){
-                title = __('category') + ': ' + page.category;
-              } else if (is_tag()){
-                title = __('tag') + ': ' + page.tag;
-              }
-              %>
-            <title>
-                <% if (title){ %><%= title %> | <% } %><%= config.title %>
-            </title>
-            <meta content="width=device-width, initial-scale=1" name="viewport">
-            <meta name="theme-color" content="#4184f3">
-            <% if (theme.rss){ %>
-            <link href="<%- theme.rss %>" rel="alternate" title="<%= config.title %>" type="application/atom+xml"/>
-            <% } %>
-            <% if (theme.favicon){ %>
-            <link href="<%- theme.favicon %>" rel="icon"/>
-            <% } %>
+  <link rel="stylesheet" href="<%- url_for('css/main.css') %>?v=2.6">
+  <% if (theme.baidu_analytics || theme.google_analytics) { %>
+  <%- partial('analytics') %>
+  <% } %>
 
-            <link rel="stylesheet" href="<%- url_for('css/main.css') %>?v=2.6">
-            <%- partial('analytics') %>
-            </meta>
-
-        </meta>
-    <% if (page.layout === 'about') { %>
-    <link rel="stylesheet" href="<%- url_for('css/about.css') %>">
-    <% } %>
-    <% if (is_home()) { %>
-    <link rel="stylesheet" href="<%- url_for('css/watchface.css') %>">
-    <script src="<%- url_for('js/watchface.js') %>" defer></script>
-    <% } %>
-    <script src="<%- url_for('js/liquid-glass.js') %>" defer></script>
-    </head>
+  <% if (is_archive()) { %>
+  <link rel="stylesheet" href="<%- url_for('css/archive.css') %>">
+  <script src="<%- url_for('js/archive.js') %>" defer></script>
+  <% } %>
+  <% if (!is_post() && !is_page()) { %>
+  <script src="<%- url_for('js/liquid-glass.js') %>" defer></script>
+  <% } %>
+</head>

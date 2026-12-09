@@ -1,21 +1,4 @@
-/**
- * watchface.js — Apple Watch "Liquid Menu" (Debug Lv.2)
- *
- * Faithful 1:1 port of the reference (ics-ikeda 250909_apple_watch_modoki).
- * The math below is copied verbatim from the original; only the DOM/pointer
- * glue is adapted. Do not "simplify" the curves — they are what make the
- * fisheye look right.
- *
- * Pipeline per frame (see original W().iconMapRefresh):
- *   1. axial position from cube hex coords (+ pan offset)
- *   2. polar (radius, radian)
- *   3. warp radius outward + per-icon depth (both shrink with radius)
- *   4. position from warped radius
- *   5. round + vertical stretch ×1.15
- *   6. rectangular scale falloff (inner full → outer 0.2×depth)
- *   7. edge position push
- *   8. translate + scale
- */
+// 1:1 port of ics-ikeda 250909_apple_watch_modoki — do not simplify the fisheye curves.
 (function () {
   'use strict';
 
@@ -23,28 +6,25 @@
   var iconsEl = document.getElementById('watchIcons');
   if (!screenEl || !iconsEl) return;
 
-  // ── Constants (verbatim from the reference) ─────────────────────────────
   var SIZE_W = 360, SIZE_H = 400;
-  var SPACING = 55;        // hex spacing
-  var DEPTH_R = 150;       // radius at which depth normalises
-  var D = 24;              // falloff margin
-  var RINGS = 10;          // cube rings 0..9 → 271 cells
+  var SPACING = 55;
+  var DEPTH_R = 150;
+  var D = 24;
+  var RINGS = 10;
   var Y_STRETCH = 1.15;
-  var PAN_MAX_X = 360 * 1.3;   // ±468
-  var PAN_MAX_Y = 400;         // ±400
+  var PAN_MAX_X = 360 * 1.3;
+  var PAN_MAX_Y = 400;
   var EASE = 0.1;
-  var HALF = 35;               // half of 70px icon
+  var HALF = 35;
   var REDUCED = window.matchMedia &&
     window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-  // ── Easings (verbatim) ──────────────────────────────────────────────────
-  function I(s) { return -0.5 * (Math.cos(Math.PI * s) - 1); }     // easeInOutSine
-  function C(s) { return s < 0.5 ? 4 * s * s * s : 1 - Math.pow(-2 * s + 2, 3) / 2; } // easeInOutCubic
-  function E(s) { return 1 - Math.cos(s * Math.PI / 2); }          // 1-cos
-  function D_(s) { return Math.sin(s * Math.PI / 2); }             // easeOutSine ($)
+  function I(s) { return -0.5 * (Math.cos(Math.PI * s) - 1); }
+  function C(s) { return s < 0.5 ? 4 * s * s * s : 1 - Math.pow(-2 * s + 2, 3) / 2; }
+  function E(s) { return 1 - Math.cos(s * Math.PI / 2); }
+  function D_(s) { return Math.sin(s * Math.PI / 2); }
   function g(fn, n, c, o, a) { return o * fn(n / a) + c; }
 
-  // ── Generate cube hex coordinates (rings 0..RINGS-1) ────────────────────
   var cubes = [];
   for (var u = 0; u < RINGS; u++) {
     for (var r = -u; r <= u; r++) {
@@ -58,7 +38,6 @@
     }
   }
 
-  // Static axial base position per icon (offset added per frame).
   var SQRT3_2 = Math.sqrt(3) / 2;
   var base = cubes.map(function (c) {
     return {
@@ -67,7 +46,6 @@
     };
   });
 
-  // ── Build icon elements (70px black circles) ────────────────────────────
   var icons = [];
   for (var e = 0; e < base.length; e++) {
     var el = document.createElement('div');
@@ -76,7 +54,6 @@
     icons.push(el);
   }
 
-  // ── State ───────────────────────────────────────────────────────────────
   var target = { x: 0, y: 0 };
   var current = { x: 0, y: 0 };
   var dragging = false;
@@ -84,17 +61,16 @@
   var offStart = { x: 0, y: 0 };
   var rafId = null;
 
-  // ── Render every icon for a given (design-space) pan offset ─────────────
   var hw = SIZE_W / 2, hh = SIZE_H / 2, PI2 = Math.PI / 2;
   function render(ox, oy) {
     for (var e = 0; e < icons.length; e++) {
-      // 1. axial + offset
+
       var x = base[e].bx + ox;
       var y = base[e].by + oy;
-      // 2. polar
+
       var radius = Math.sqrt(x * x + y * y);
       var radian = Math.atan2(y, x);
-      // 3. warp radius + depth
+
       var M = radius / DEPTH_R;
       var v, depth;
       if (M < PI2) {
@@ -104,13 +80,13 @@
         v = radius;
         depth = g(C, 1, 1, -0.5, 1);
       }
-      // 4. position from warped radius
+
       x = v * Math.cos(radian);
       y = v * Math.sin(radian);
-      // 5. round + vertical stretch
+
       x = Math.round(x * 10) / 10;
       y = Math.round(y * 10) / 10 * Y_STRETCH;
-      // 6. rectangular scale falloff (uses pre-push position)
+
       var ax = Math.abs(x), ay = Math.abs(y);
       var scale;
       if (ax > hw - D || ay > hh - D) {
@@ -125,12 +101,12 @@
       } else {
         scale = depth;
       }
-      // 7. edge push
+
       if (x < -hw + 2 * D) x += g(E, hw - Math.abs(x) - 2 * D, 0, 6, 2 * D);
       else if (x > hw - 2 * D) x += g(E, hw - Math.abs(x) - 2 * D, 0, -6, 2 * D);
       if (y < -hh + 2 * D) y += g(E, hh - Math.abs(y) - 2 * D, 0, 8, 2 * D);
       else if (y > hh - 2 * D) y += g(E, hh - Math.abs(y) - 2 * D, 0, -8, 2 * D);
-      // 8. translate (top-left = center + pos − half) + scale
+
       var tlx = x + hw - HALF;
       var tly = y + hh - HALF;
       icons[e].style.transform =
@@ -138,7 +114,6 @@
     }
   }
 
-  // ── Loop: ease current → target; stop when settled ──────────────────────
   function tick() {
     var ease = REDUCED ? 1 : EASE;
     current.x += (target.x - current.x) * ease;
@@ -156,7 +131,6 @@
   }
   function kick() { if (rafId === null) rafId = window.requestAnimationFrame(tick); }
 
-  // ── Pointer → design-space coords (robust to the CSS scale) ─────────────
   function clamp(v, mx) { return v < -mx ? -mx : (v > mx ? mx : v); }
   function designPoint(clientX, clientY) {
     var rect = screenEl.getBoundingClientRect();
@@ -165,7 +139,6 @@
     return { x: (clientX - rect.left) * sx, y: (clientY - rect.top) * sy };
   }
 
-  // ── Drag (down on screen; move/up on window) ────────────────────────────
   screenEl.addEventListener('pointerdown', function (e) {
     dragging = true;
     screenEl.classList.add('is-dragging');
@@ -190,13 +163,12 @@
   window.addEventListener('pointerup', endDrag);
   window.addEventListener('pointercancel', endDrag);
 
-  // ── Responsive fit: scale the 360×400 design to the column width ────────
   function fit() {
-    var section = screenEl.parentNode.parentNode; // .watchface__wrap -> .watchface
+    var section = screenEl.parentNode.parentNode;
     var avail = section.clientWidth;
     var s = Math.min(1, avail / SIZE_W);
     screenEl.style.transform = 'scale(' + s + ')';
-    // reserve the scaled height so layout below isn't overlapped
+
     screenEl.parentNode.style.height = (SIZE_H * s) + 'px';
   }
   var resizeTimer = null;
@@ -205,7 +177,6 @@
     resizeTimer = setTimeout(fit, 120);
   });
 
-  // ── Init ────────────────────────────────────────────────────────────────
   fit();
   render(0, 0);
 })();

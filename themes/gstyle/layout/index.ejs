@@ -1,16 +1,6 @@
 <%
   const posts = page.posts ? page.posts.toArray() : [];
 
-  function coverFor(post) {
-    if (post.cover) {
-      const dir = post.path.replace(/index\.html$/, '');
-      return config.root + dir + post.cover;
-    }
-    if (post.hero_image) return post.hero_image;
-    if (theme.newsroom && theme.newsroom.default_cover) return theme.newsroom.default_cover;
-    return '';
-  }
-
   function badgeFor(post) {
     if (post.badge) return post.badge.toUpperCase();
     const cats = post.categories && (post.categories.toArray ? post.categories.toArray() : post.categories.data);
@@ -21,22 +11,23 @@
 
 <main class="newsroom-main">
 
-  <!-- Everydayfeed Section -->
+  <% if (theme.gate_hero && page.current === 1) { %>
+    <%- partial('partials/gate-hero') %>
+  <% } %>
+
   <section class="everydayfeed">
     <div class="everydayfeed-grid">
 
-      <% posts.forEach((post, index) => { 
-          const cover = coverFor(post);
+      <% posts.forEach((post, index) => {
+          const cover = post_cover(post);
           const badge = badgeFor(post);
 
-          // Determine card type
           let cardType = '';
           if (index === 0) cardType = 'card-hero';
           else if (index >= 1 && index <= 4) cardType = 'card-secondary';
           else cardType = 'card-standard';
       %>
 
-      <!-- Card -->
       <article class="newsroom-card <%= cardType %>">
         <a href="<%- url_for(post.path) %>" class="newsroom-card__link">
 
@@ -64,14 +55,9 @@
     </div>
   </section>
 
-  <!-- Apple Watch "Liquid Menu" — Debug Lv.2 -->
-  <section class="watchface" aria-label="Apple Watch interactive demo">
-    <div class="watchface__wrap">
-      <div class="watchface__screen" id="watchScreen">
-        <div class="watchface__icons" id="watchIcons"></div>
-      </div>
-    </div>
-  </section>
+  <% if (theme.watchface) { %>
+    <%- partial('partials/watchface') %>
+  <% } %>
 
   <%- partial('partials/pagination') %>
 

@@ -29,6 +29,8 @@ jobs:
 
       - run: npx hexo clean && npx hexo generate
 
+      - run: node test.js
+
       - name: Upload Pages artifact
         uses: actions/upload-pages-artifact@v3
         with:

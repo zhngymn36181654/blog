@@ -42,6 +42,8 @@ external_link:
 filename_case: 0
 render_drafts: false
 post_asset_folder: true
+marked:
+  prependRoot: false
 relative_link: false
 future: true
 syntax_highlighter: highlight.js
@@ -92,12 +94,12 @@ per_page: 10
 pagination_dir: page
 
 # ======================
-# Archive 分页生成器
+# Archive 分页生成器（归档页采用单页全量前端筛选，关闭静态分页避免重复页）
 # ======================
 archive_generator:
-  per_page: 10
-  yearly: true
-  monthly: true
+  per_page: 0
+  yearly: false
+  monthly: false
   daily: false
 
 

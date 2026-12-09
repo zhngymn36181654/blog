@@ -1,0 +1,69 @@
+<link rel="stylesheet" href="<%- url_for('css/gate-hero.css') %>">
+<section
+  class="gate-hero"
+  id="gateHero"
+  data-mode="relight"
+  aria-label="安徽建筑大学南校区徽弘门"
+  data-color="<%- url_for('img/gate/color.webp') %>"
+  data-depth="<%- url_for('img/gate/depth.webp') %>"
+  data-normal="<%- url_for('img/gate/normal.webp') %>"
+  data-gloss="<%- url_for('img/gate/gloss.webp') %>"
+  data-seg="<%- url_for('img/gate/seg.webp') %>"
+>
+  <img
+    class="gate-hero__fallback"
+    src="<%- url_for('img/gate/color.webp') %>"
+    alt="安徽建筑大学南校区徽弘门"
+    width="2720"
+    height="1530"
+    fetchpriority="high"
+    decoding="async"
+    draggable="false"
+  >
+  <canvas class="gate-hero__canvas" id="gateHeroCanvas" aria-hidden="true"></canvas>
+
+  <div class="gate-hero__layers" id="gateHeroLayers" aria-hidden="true">
+    <div class="gate-hero__stack" id="gateHeroStack">
+      <figure class="gate-hero__layer" data-layer="0">
+        <img data-src="<%- url_for('img/gate/layer-0-sky.webp') %>" alt="Layer 0 天空背景" decoding="async" draggable="false">
+        <figcaption class="gate-hero__layer-badge">L0 天空</figcaption>
+      </figure>
+      <figure class="gate-hero__layer" data-layer="1">
+        <img data-src="<%- url_for('img/gate/layer-1-campus.webp') %>" alt="Layer 1 门后校园" decoding="async" draggable="false">
+        <figcaption class="gate-hero__layer-badge">L1 校园</figcaption>
+      </figure>
+      <figure class="gate-hero__layer" data-layer="2">
+        <img data-src="<%- url_for('img/gate/layer-2-gate.webp') %>" alt="Layer 2 徽弘门主体" decoding="async" draggable="false">
+        <figcaption class="gate-hero__layer-badge">L2 校门</figcaption>
+      </figure>
+      <figure class="gate-hero__layer" data-layer="3">
+        <img data-src="<%- url_for('img/gate/layer-3-plaza.webp') %>" alt="Layer 3 前景广场" decoding="async" draggable="false">
+        <figcaption class="gate-hero__layer-badge">L3 广场</figcaption>
+      </figure>
+    </div>
+  </div>
+
+  <span class="gate-hero__tag" id="gateHeroTag" aria-live="polite"></span>
+
+  <div class="gate-hero__dock" id="gateHeroDock">
+    <div class="gate-hero__switch" role="group" aria-label="徽弘门展示模式">
+      <button type="button" class="gate-hero__mode is-active" data-mode-btn="relight" aria-pressed="true">五通道光影</button>
+      <button type="button" class="gate-hero__mode" data-mode-btn="layers" aria-pressed="false">图像分层</button>
+    </div>
+    <div class="gate-hero__layer-controls" id="gateHeroLayerControls" hidden>
+      <span class="gate-hero__divider" aria-hidden="true"></span>
+      <div class="gate-hero__checks">
+        <label class="gate-hero__check"><input type="checkbox" data-layer-toggle="0" checked><span>L0 天空</span></label>
+        <label class="gate-hero__check"><input type="checkbox" data-layer-toggle="1" checked><span>L1 校园</span></label>
+        <label class="gate-hero__check"><input type="checkbox" data-layer-toggle="2" checked><span>L2 校门</span></label>
+        <label class="gate-hero__check"><input type="checkbox" data-layer-toggle="3" checked><span>L3 广场</span></label>
+      </div>
+      <span class="gate-hero__divider" aria-hidden="true"></span>
+      <label class="gate-hero__slider">
+        <span>展开视角</span>
+        <input type="range" id="gateHeroExplode" min="0" max="100" value="0">
+      </label>
+    </div>
+  </div>
+</section>
+<script src="<%- url_for('js/gate-hero.js') %>" defer></script>

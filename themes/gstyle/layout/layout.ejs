@@ -1,25 +1,24 @@
 <!DOCTYPE html>
-    <%- partial('partials/head') %>
-    <% 
-    let bodyClass = 'page-other';
-    if (is_home()) bodyClass = 'page-home';
-    else if (is_post()) bodyClass = 'page-post';
-    else if (is_archive()) bodyClass = 'page-archive';
-    else if (page.layout === 'about') bodyClass = 'page-about';
-    %>
+<html lang="zh-CN">
+<%- partial('partials/head') %>
+<% 
+let bodyClass = 'page-other';
+if (is_home()) bodyClass = 'page-home';
+else if (is_post()) bodyClass = 'page-post';
+else if (is_archive()) bodyClass = 'page-archive';
+else if (is_page()) bodyClass = 'page-page';
+%>
 
-    <body class="<%= bodyClass %>">
-        <header>
-            <%- partial('partials/nav') %>
-        </header>
-        <div id="main">
-            <div class="container content">
-                <div>
-                    <%- body %>
-                </div>
-            </div>
+<body class="<%= bodyClass %>">
+    <header>
+        <%- partial('partials/nav') %>
+    </header>
+    <div id="main">
+        <div class="container content">
+            <%- body %>
         </div>
-        <%- partial('partials/footer') %>
-    </body>
+    </div>
+    <%- partial('partials/footer') %>
+</body>
 </html>
 

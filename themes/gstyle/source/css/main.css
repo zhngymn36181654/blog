@@ -1,8 +1,3 @@
-/* ==================================================
-   Apple Newsroom Style – main.css (Clean Version)
-   ================================================== */
-
-/* ---------- Design Tokens ---------- */
 :root {
   --bg-color: #f5f5f7;
   --card-bg: #ffffff;
@@ -22,12 +17,10 @@
   --shadow-card: 0 2px 4px rgba(0, 0, 0, 0.04), 0 4px 12px rgba(0, 0, 0, 0.04);
 }
 
-/* ---------- Global Reset ---------- */
 *,
 *::before,
 *::after {
   box-sizing: border-box;
-  -webkit-tap-highlight-color: transparent;
 }
 
 html,
@@ -63,15 +56,12 @@ img {
   display: block;
 }
 
-header {
+body > header {
   container-type: scroll-state;
   position: sticky;
   top: 0;
   z-index: 999;
 }
-/* ==================================================
-   1. NAVIGATION
-   ================================================== */
 
 .ac-ln-shell {
   width: 100%;
@@ -103,10 +93,10 @@ header {
   }
 }
 
-/* ── Liquid Glass 增强状态 ────────────────────────────── */
 .ac-ln-shell.liquid-glass-active {
-  /* 近乎全透明 — 让 SVG filter 的折射效果直接可见 */
-  background: rgba(255, 255, 255, 0.06) !important;
+  background: rgba(255, 255, 255, 0.06);
+  backdrop-filter: var(--lg-filter);
+  -webkit-backdrop-filter: var(--lg-filter);
   box-shadow:
     inset 0 0 0 0.5px rgba(255, 255, 255, 0.4),
     0 1px 3px rgba(0, 0, 0, 0.06),
@@ -116,7 +106,7 @@ header {
 
 @container scroll-state(stuck: top) {
   .ac-ln-shell.liquid-glass-active {
-    background: rgba(255, 255, 255, 0.08) !important;
+    background: rgba(255, 255, 255, 0.08);
     box-shadow:
       inset 0 0.5px 0 rgba(255, 255, 255, 0.3),
       inset 0 0 0 0.5px rgba(255, 255, 255, 0.4),
@@ -124,18 +114,104 @@ header {
   }
 }
 
-@media (max-width: 767px) {
-  .ac-ln-shell.liquid-glass-active {
-    backdrop-filter: saturate(180%) blur(20px) !important;
-    -webkit-backdrop-filter: saturate(180%) blur(20px) !important;
-    background: rgba(255, 255, 255, 0.8);
-    box-shadow: none;
-    border-bottom: 1px solid rgba(0, 0, 0, 0.05);
-  }
+body.page-archive > header,
+body.page-page > header {
+  position: relative !important;
+  container-type: normal;
 }
 
-body.page-archive > header {
-  position: relative !important;
+body.page-post > header {
+  container-type: normal;
+}
+
+body.page-post .ac-ln-shell {
+  background: #f4f2ee;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+  border-bottom: 1px solid rgba(0, 0, 0, 0.08);
+  box-shadow: none;
+}
+
+body.page-page .ac-ln-shell {
+  background: transparent;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+  border-bottom: 1px solid rgba(0, 0, 0, 0.08);
+  box-shadow: none;
+}
+
+.page-markdown {
+  max-width: 680px;
+  margin: 0 auto;
+  padding: 48px 22px 72px;
+  font-size: 16px;
+  line-height: 1.75;
+  color: #1d1d1f;
+}
+
+.page-markdown h1 {
+  font-size: 28px;
+  font-weight: 700;
+  margin: 0 0 16px;
+  line-height: 1.3;
+}
+
+.page-markdown h2 {
+  font-size: 19px;
+  font-weight: 600;
+  margin: 28px 0 12px;
+  line-height: 1.35;
+}
+
+.page-markdown h3 {
+  font-size: 16px;
+  font-weight: 600;
+  margin: 18px 0 6px;
+}
+
+.page-markdown p {
+  margin: 0 0 12px;
+}
+
+.page-markdown ul {
+  list-style: disc;
+  padding-left: 1.4em;
+  margin: 0 0 14px;
+}
+
+.page-markdown ol {
+  list-style: decimal;
+  padding-left: 1.4em;
+  margin: 0 0 14px;
+}
+
+.page-markdown li {
+  list-style: inherit;
+  margin: 4px 0;
+}
+
+.page-markdown a {
+  color: #06c;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.page-markdown hr {
+  border: 0;
+  border-top: 1px solid #e5e5e7;
+  margin: 24px 0;
+}
+
+@media print {
+  body.page-page > header,
+  body.page-page .footer {
+    display: none !important;
+  }
+
+  .page-markdown {
+    max-width: 100%;
+    padding: 0;
+  }
 }
 
 .ac-ln-wrapper {
@@ -168,8 +244,9 @@ body.page-archive > header {
 }
 
 .nav-flag {
-  width: 40px;
-  height: auto;
+  width: 34px;
+  height: 34px;
+  object-fit: contain;
 }
 
 .ac-ln-menu {
@@ -184,11 +261,6 @@ body.page-archive > header {
   gap: 28px;
 }
 
-.ac-ln-menu-items-desktop {
-  display: flex;
-  align-items: center;
-}
-
 .ac-ln-menu-item {
   display: flex;
   align-items: center;
@@ -196,145 +268,17 @@ body.page-archive > header {
 }
 
 .ac-ln-menu-link {
-  display: inline-block;
-  line-height: 52px;
-  font-size: 17px;
-  letter-spacing: -0.374px;
   display: inline-flex;
   align-items: center;
   height: 52px;
+  line-height: 52px;
+  font-size: 17px;
+  letter-spacing: -0.374px;
 }
 
 .ac-ln-menu-link:hover {
   color: #06c;
 }
-
-.ac-ln-actions,
-.ac-ln-menu-tray,
-.ac-ln-menucta,
-.ac-ln-overlay {
-  display: none;
-}
-
-@media (max-width: 768px) {
-  .ac-ln-title a {
-    font-size: 19px;
-  }
-
-  .ac-ln-menu-items-desktop {
-    display: none !important;
-  }
-
-  .ac-ln-actions {
-    display: flex !important;
-    position: absolute;
-    right: 14px;
-    top: 0;
-    height: 52px;
-    align-items: center;
-    gap: 12px;
-    z-index: 2;
-  }
-
-  .ac-ln-action {
-    display: flex;
-    align-items: center;
-  }
-
-  .ac-ln-menucta {
-    display: flex !important;
-    align-items: center;
-    justify-content: center;
-    width: 40px;
-    height: 40px;
-    cursor: pointer;
-    margin: 0;
-    margin-right: -12px;
-    -webkit-tap-highlight-color: transparent;
-  }
-
-  .ac-ln-menucta-chevron {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    width: 16px;
-    height: 16px;
-  }
-
-  .ac-ln-chevron-svg {
-    width: 16px;
-    height: 9px;
-    stroke-width: 1.6px;
-    overflow: visible;
-  }
-
-  .ac-ln-menu-tray {
-    display: block !important;
-    position: fixed;
-    top: 52px;
-    left: 0;
-    width: 100vw;
-    height: calc(100vh - 52px);
-    background: rgba(255, 255, 255, 0.97);
-    backdrop-filter: saturate(180%) blur(60px);
-    -webkit-backdrop-filter: saturate(180%) blur(60px);
-    padding: 24px 40px;
-    box-sizing: border-box;
-    opacity: 0;
-    visibility: hidden;
-    transition:
-      opacity 0.3s ease,
-      visibility 0.3s step-end;
-    z-index: 1;
-  }
-
-  .ac-ln-menu.ac-ln-menu-open .ac-ln-menu-tray {
-    opacity: 1;
-    visibility: visible;
-    transition:
-      opacity 0.3s ease,
-      visibility 0.3s step-start;
-  }
-
-  .ac-ln-menu-tray .ac-ln-menu-items {
-    display: flex;
-    flex-direction: column;
-    align-items: flex-start;
-    justify-content: flex-start;
-    gap: 20px;
-    margin: 0;
-    padding: 0;
-    list-style: none;
-  }
-
-  .ac-ln-menu-tray .local-nav-link {
-    font-size: 28px;
-    font-weight: 600;
-    color: #1d1d1f;
-    text-decoration: none;
-    line-height: 1.1;
-    display: block;
-    width: 100%;
-    opacity: 0;
-    transform: translateY(-25px);
-    transition:
-      opacity 0.6s cubic-bezier(0.19, 1, 0.22, 1),
-      transform 0.6s cubic-bezier(0.19, 1, 0.22, 1);
-  }
-
-  .ac-ln-menu-tray .local-nav-link.revealed {
-    opacity: 1;
-    transform: translateY(0);
-  }
-
-  .ac-ln-overlay {
-    display: none;
-  }
-}
-
-/* ==================================================
-   2. INDEX PAGE
-   ================================================== */
 
 .newsroom-main {
   padding: 40px 0 0;
@@ -383,10 +327,8 @@ body.page-archive > header {
   transition: transform 400ms cubic-bezier(0.4, 0, 0.25, 1);
 }
 
-@media (hover: hover) and (pointer: fine) {
-  .newsroom-card:hover .newsroom-card__media img {
-    transform: scale(1.05);
-  }
+.newsroom-card:hover .newsroom-card__media img {
+  transform: scale(1.05);
 }
 
 .newsroom-card__body {
@@ -412,119 +354,64 @@ body.page-archive > header {
   color: var(--text-secondary);
 }
 
-@media (min-width: 1024px) {
-  .card-hero {
-    grid-column: span 6;
-    border-radius: var(--radius-lg);
-  }
-
-  .card-hero .newsroom-card__link {
-    flex-direction: row;
-  }
-
-  .card-hero .newsroom-card__media {
-    flex: 7;
-    min-height: 320px;
-  }
-
-  .card-hero .newsroom-card__media img {
-    width: 100%;
-    height: 100%;
-    display: block;
-    object-fit: contain;
-    background-color: #fff;
-  }
-
-  .card-hero .newsroom-card__body {
-    flex: 3;
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    padding: 32px 32px;
-  }
-
-  .card-hero .newsroom-card__tag {
-    margin-bottom: 12px;
-  }
-
-  .card-hero .newsroom-card__title {
-    font-size: 32px;
-    line-height: 1.22;
-    margin: 0 0 18px;
-  }
-
-  .card-hero .newsroom-card__date {
-    margin-top: auto;
-    font-size: 17px;
-    color: #6e6e73;
-  }
-
-  .card-secondary {
-    grid-column: span 3;
-  }
-
-  .card-standard {
-    grid-column: span 2;
-  }
-
-  .card-secondary .newsroom-card__media,
-  .card-standard .newsroom-card__media {
-    aspect-ratio: 16 / 9;
-  }
+.card-hero {
+  grid-column: span 6;
+  border-radius: var(--radius-lg);
 }
 
-@media (min-width: 735px) and (max-width: 1023px) {
-  .everydayfeed-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-
-  .card-hero,
-  .card-secondary,
-  .card-standard {
-    grid-column: span 2;
-  }
-
-  .card-hero .newsroom-card__link {
-    flex-direction: column;
-  }
-
-  .card-hero .newsroom-card__media {
-    aspect-ratio: 16 / 9;
-  }
+.card-hero .newsroom-card__link {
+  flex-direction: row;
 }
 
-@media (max-width: 734px) {
-  .everydayfeed {
-    padding: 0 12px;
-  }
-
-  .everydayfeed-grid {
-    grid-template-columns: minmax(0, 1fr);
-    gap: 20px;
-  }
-
-  .card-hero,
-  .card-secondary,
-  .card-standard {
-    grid-column: auto;
-  }
-
-  .card-hero .newsroom-card__link {
-    flex-direction: column;
-  }
-
-  .newsroom-card__body {
-    padding: 16px 18px 20px;
-  }
-
-  .newsroom-card__title {
-    font-size: 20px;
-  }
+.card-hero .newsroom-card__media {
+  flex: 7;
+  min-height: 320px;
 }
 
-/* ==================================================
-   3. ARTICLE PAGE
-   ================================================== */
+.card-hero .newsroom-card__media img {
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: contain;
+  background-color: #fff;
+}
+
+.card-hero .newsroom-card__body {
+  flex: 3;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 32px 32px;
+}
+
+.card-hero .newsroom-card__tag {
+  margin-bottom: 12px;
+}
+
+.card-hero .newsroom-card__title {
+  font-size: 32px;
+  line-height: 1.22;
+  margin: 0 0 18px;
+}
+
+.card-hero .newsroom-card__date {
+  margin-top: auto;
+  font-size: 17px;
+  color: #6e6e73;
+}
+
+.card-secondary {
+  grid-column: span 3;
+}
+
+.card-standard {
+  grid-column: span 2;
+}
+
+.card-secondary .newsroom-card__media,
+.card-standard .newsroom-card__media {
+  aspect-ratio: 16 / 9;
+}
 
 body.page-post {
   background: #f4f2ee;
@@ -559,10 +446,6 @@ body.page-post {
 .article-date {
   font-weight: 500;
 }
-
-/* ==================================================
-   4. Article Content Typography
-   ================================================== */
 
 .typora-content {
   font-family:
@@ -732,73 +615,72 @@ body.page-post {
   font-style: italic;
 }
 
-/* Mobile responsive */
-@media (max-width: 768px) {
-  .page-post .container.content {
-    padding: 24px 16px 40px;
-  }
-
-  .article-title {
-    font-size: 1.8em;
-  }
-
-  .typora-content {
-    font-size: 16px;
-  }
-
-  .typora-content h1 {
-    font-size: 1.75em;
-  }
-
-  .typora-content h2 {
-    font-size: 1.4em;
-  }
-
-  .typora-content h3 {
-    font-size: 1.2em;
-  }
-
-  .typora-content table {
-    font-size: 14px;
-  }
-
-  .typora-content table th,
-  .typora-content table td {
-    padding: 6px 10px;
-  }
-}
-
-/* ==================================================
-   5. Pagination
-   ================================================== */
-
-.pagination {
-  display: flex;
-  justify-content: center;
-  gap: 8px;
-  margin: 40px 0 0;
-}
-
-.pagination .page-number,
-.pagination .extend {
-  height: 32px;
-  min-width: 32px;
-  padding: 0 8px;
+.pagination-ctrl {
+  margin: 80px auto;
+  padding: 20px 0;
   display: flex;
   align-items: center;
   justify-content: center;
-  border-radius: 4px;
-  font-size: 14px;
+  gap: 40px;
+  font-family: var(--font-sans);
 }
 
-.pagination .page-number.current {
-  background-color: #1d1d1f;
-  color: #ffffff;
+.pagination-text {
+  font-size: 18px;
+  font-weight: 500;
+  color: var(--text-primary);
+  display: flex;
+  align-items: center;
+  gap: 6px;
 }
 
-/* ==================================================
-   6. Footer
-   ================================================== */
+.pagination-current {
+  display: inline-block;
+  min-width: 40px;
+  padding: 4px 10px;
+  border: 1px solid #d2d2d7;
+  border-radius: 8px;
+  text-align: center;
+  font-size: 18px;
+  font-weight: 600;
+  background: #ffffff;
+}
+
+.pagination-btn {
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  background: #f5f5f7;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background 0.2s ease, opacity 0.2s ease;
+}
+
+.pagination-btn:hover {
+  background: #e5e5ea;
+}
+
+.pagination-btn.disabled {
+  opacity: 0.35;
+  pointer-events: none;
+}
+
+.arrow-left,
+.arrow-right {
+  display: inline-block;
+  border: solid #6e6e73;
+  border-width: 0 3px 3px 0;
+  padding: 8px;
+}
+
+.arrow-left {
+  transform: rotate(135deg);
+}
+
+.arrow-right {
+  transform: rotate(-45deg);
+}
 
 .footer {
   width: 100%;
@@ -809,11 +691,6 @@ body.page-post {
   margin: 80px 0 60px;
 }
 
-/* ==================================================
-   Code Block Styling - Boris Cherny Style
-   ================================================== */
-
-/* Code blocks - Boris Cherny Style */
 .typora-content figure.highlight {
   border: 1px solid #e8e8e8;
   border-radius: 3px;
@@ -840,7 +717,6 @@ body.page-post {
   margin: 0;
 }
 
-/* Inline code */
 .typora-content code {
   background-color: #f8f8f8;
   font-size: 15px;
@@ -855,7 +731,6 @@ body.page-post {
   padding: 0;
 }
 
-/* Syntax Highlighting - GitHub Light */
 .typora-content .hljs-comment,
 .typora-content .hljs-quote {
   color: #6a737d;
@@ -933,13 +808,4 @@ body.page-post {
 
 .typora-content .hljs-strong {
   font-weight: bold;
-}
-
-/* Mobile responsive */
-@media (max-width: 768px) {
-  .typora-content figure.highlight pre,
-  .typora-content .highlight pre,
-  .typora-content code {
-    font-size: 14px;
-  }
 }
