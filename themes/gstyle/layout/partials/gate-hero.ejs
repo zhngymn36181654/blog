@@ -26,42 +26,47 @@
     <div class="gate-hero__stack" id="gateHeroStack">
       <figure class="gate-hero__layer" data-layer="0">
         <img data-src="<%- url_for('img/gate/layer-0-sky.webp') %>" alt="Layer 0 天空背景" decoding="async" draggable="false">
-        <figcaption class="gate-hero__layer-badge">L0 天空</figcaption>
+        <figcaption class="gate-hero__layer-badge" data-liquid-glass="clear">L0 天空</figcaption>
       </figure>
       <figure class="gate-hero__layer" data-layer="1">
         <img data-src="<%- url_for('img/gate/layer-1-campus.webp') %>" alt="Layer 1 门后校园" decoding="async" draggable="false">
-        <figcaption class="gate-hero__layer-badge">L1 校园</figcaption>
+        <figcaption class="gate-hero__layer-badge" data-liquid-glass="clear">L1 校园</figcaption>
       </figure>
       <figure class="gate-hero__layer" data-layer="2">
         <img data-src="<%- url_for('img/gate/layer-2-gate.webp') %>" alt="Layer 2 徽弘门主体" decoding="async" draggable="false">
-        <figcaption class="gate-hero__layer-badge">L2 校门</figcaption>
+        <figcaption class="gate-hero__layer-badge" data-liquid-glass="clear">L2 校门</figcaption>
       </figure>
       <figure class="gate-hero__layer" data-layer="3">
         <img data-src="<%- url_for('img/gate/layer-3-plaza.webp') %>" alt="Layer 3 前景广场" decoding="async" draggable="false">
-        <figcaption class="gate-hero__layer-badge">L3 广场</figcaption>
+        <figcaption class="gate-hero__layer-badge" data-liquid-glass="clear">L3 广场</figcaption>
       </figure>
     </div>
   </div>
 
-  <span class="gate-hero__tag" id="gateHeroTag" aria-live="polite"></span>
+  <span class="gate-hero__tag" id="gateHeroTag" data-liquid-glass="clear" aria-live="polite"></span>
 
-  <div class="gate-hero__dock" id="gateHeroDock">
-    <div class="gate-hero__switch" role="group" aria-label="徽弘门展示模式">
+  <div class="gate-hero__dock" id="gateHeroDock" data-liquid-glass="clear">
+    <div class="gate-hero__switch lg-segmented" data-lg-segmented role="group" aria-label="徽弘门展示模式">
+      <span class="lg-segmented-thumb" aria-hidden="true"></span>
       <button type="button" class="gate-hero__mode is-active" data-mode-btn="relight" aria-pressed="true">五通道光影</button>
       <button type="button" class="gate-hero__mode" data-mode-btn="layers" aria-pressed="false">图像分层</button>
     </div>
     <div class="gate-hero__layer-controls" id="gateHeroLayerControls" hidden>
       <span class="gate-hero__divider" aria-hidden="true"></span>
       <div class="gate-hero__checks">
-        <label class="gate-hero__check"><input type="checkbox" data-layer-toggle="0" checked><span>L0 天空</span></label>
-        <label class="gate-hero__check"><input type="checkbox" data-layer-toggle="1" checked><span>L1 校园</span></label>
-        <label class="gate-hero__check"><input type="checkbox" data-layer-toggle="2" checked><span>L2 校门</span></label>
-        <label class="gate-hero__check"><input type="checkbox" data-layer-toggle="3" checked><span>L3 广场</span></label>
+        <label class="gate-hero__check"><input class="lg-checkbox" type="checkbox" data-layer-toggle="0" checked><span>L0 天空</span></label>
+        <label class="gate-hero__check"><input class="lg-checkbox" type="checkbox" data-layer-toggle="1" checked><span>L1 校园</span></label>
+        <label class="gate-hero__check"><input class="lg-checkbox" type="checkbox" data-layer-toggle="2" checked><span>L2 校门</span></label>
+        <label class="gate-hero__check"><input class="lg-checkbox" type="checkbox" data-layer-toggle="3" checked><span>L3 广场</span></label>
       </div>
       <span class="gate-hero__divider" aria-hidden="true"></span>
       <label class="gate-hero__slider">
         <span>展开视角</span>
-        <input type="range" id="gateHeroExplode" min="0" max="100" value="0">
+        <span class="lg-slider" data-lg-slider style="--lg-progress: 0">
+          <span class="lg-slider-track" aria-hidden="true"><span class="lg-slider-fill"></span></span>
+          <span class="lg-slider-thumb" aria-hidden="true"><span class="lg-slider-thumb-face"></span></span>
+          <input type="range" id="gateHeroExplode" min="0" max="100" value="0">
+        </span>
       </label>
     </div>
   </div>

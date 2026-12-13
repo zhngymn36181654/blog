@@ -59,6 +59,40 @@ assert(!/(^|\n)\s*header\s*\{[^}]*position:\s*sticky/m.test(mainCss), 'Sticky he
 const liquidGlassJs = fs.readFileSync('themes/gstyle/source/js/liquid-glass.js', 'utf8');
 assert(liquidGlassJs.includes('--lg-filter') && liquidGlassJs.includes('liquid-glass-active'), 'liquid-glass.js must expose --lg-filter and .liquid-glass-active');
 
+const lgOptics = require('./themes/gstyle/source/js/liquid-glass.js');
+assert(lgOptics.bezel(0) > 0.95 && lgOptics.bezel(0) <= 1 && lgOptics.bezel(1) === 0, 'bezel() must peak near rim and decay to 0 at interior');
+assert(lgOptics.bezel(0.1) > lgOptics.bezel(0.4) && lgOptics.bezel(0.4) > lgOptics.bezel(0.8), 'bezel() must decrease toward interior');
+
+const sdfOut = { distance: 0, x: 0, y: 0 };
+lgOptics.edgeOf(0, 0, 50, 20, 20, sdfOut);
+assert(sdfOut.distance === -20, 'edgeOf() center distance mismatch');
+lgOptics.edgeOf(50, 0, 50, 20, 20, sdfOut);
+assert(Math.abs(sdfOut.distance) < 1e-6 && sdfOut.x === 1 && sdfOut.y === 0, 'edgeOf() straight edge mismatch');
+
+const rim = lgOptics.rimMap({ width: 40, height: 40, radius: 16 }, 0.4, 2, [0, 0, 0, 0.08]);
+const rimAlpha = (col, row) => rim.data[(row * rim.columns + col) * 4 + 3];
+assert(rimAlpha(Math.floor(rim.columns / 2), Math.floor(rim.rows / 2)) === 0, 'rimMap() interior must be transparent');
+const tlMax = Math.max(...[0, 1, 2, 3, 4, 5, 6, 7].map(i => rimAlpha(10 + i, 10 + i)));
+const trMax = Math.max(...[0, 1, 2, 3, 4, 5, 6, 7].map(i => rimAlpha(rim.columns - 11 - i, 10 + i)));
+assert(tlMax > trMax, 'rimMap() top-left specular rim must exceed top-right');
+
+const along = lgOptics.alongRimMap({ width: 80, height: 40, radius: 20 }, 0.58, 2);
+const alongAlpha = (col, row) => along.data[(row * along.columns + col) * 4 + 3];
+assert(alongAlpha(Math.floor(along.columns / 2), Math.floor(along.rows / 2)) === 0, 'alongRimMap() interior must be transparent');
+const topMidMax = Math.max(...[0, 1, 2, 3].map(r => alongAlpha(Math.floor(along.columns / 2), r)));
+const sideMidMax = Math.max(...[0, 1, 2, 3].map(c => alongAlpha(c, Math.floor(along.rows / 2))));
+assert(topMidMax > sideMidMax && topMidMax > 80, 'alongRimMap() top edge specular must exceed upright side');
+
+const lens = lgOptics.lensMaps({ width: 60, height: 40, radius: 20 }, 1);
+for (let i = 0; i < lens.across.length; i += 4) {
+  assert(lens.across[i] === lens.across[i + 1] && lens.across[i] === lens.across[i + 2], 'lensMaps().across must be pure greyscale');
+  assert(lens.down[i] === lens.down[i + 1] && lens.down[i] === lens.down[i + 2], 'lensMaps().down must be pure greyscale');
+}
+const midIdx = (20 * lens.columns + 30) * 4;
+assert(lens.across[midIdx] === 128 && lens.down[midIdx] === 128 && lens.mask[midIdx + 3] === 0, 'lensMaps() flat interior must stay neutral and unmasked');
+const edgeIdx = (20 * lens.columns + 2) * 4;
+assert(lens.across[edgeIdx] > 128 && lens.mask[edgeIdx + 3] > 0, 'lensMaps() bezel must refract and mask active');
+
 const postFiles = walk('source/_posts', '.md');
 assert(postFiles.length > 0, 'No posts found in source/_posts');
 for (const postFile of postFiles) {
@@ -121,6 +155,7 @@ for (const html of headPages) {
   }
 }
 assert(indexHtml.includes('id="gateHero"') && indexHtml.includes('id="gateHeroCanvas"'), 'gate-hero WebGL canvas missing on home page');
+assert(indexHtml.includes('id="gateHeroDock" data-liquid-glass="clear"') && indexHtml.includes('id="gateHeroTag" data-liquid-glass="clear"'), 'gate-hero floating controls missing clear liquid glass hooks');
 assert(indexHtml.includes('data-mode-btn="layers"') && indexHtml.includes('id="gateHeroExplode"'), 'gate-hero dual-mode controls missing');
 assert(indexHtml.includes('ahjzu-logo.png') && fs.existsSync('public/img/ahjzu-logo.png'), 'ahjzu logo missing');
 assert(!indexHtml.includes('gate-hero__pill'), 'gate-hero__pill should be removed');
@@ -136,6 +171,19 @@ const samplePostFile = walk('public/2026', '.html')[0];
 assert(samplePostFile && !fs.readFileSync(samplePostFile, 'utf8').includes('liquid-glass.js'), 'liquid-glass should be disabled on post pages');
 assert(indexHtml.includes('liquid-glass.js'), 'liquid-glass should remain enabled on home page');
 assert(archiveHtml.includes('liquid-glass.js'), 'liquid-glass should remain enabled on archive page');
+assert(!indexHtml.includes('data-lg-tabs') && !indexHtml.includes('ac-ln-brand'), 'navbar should match unified about-page design');
+assert(
+  indexHtml.includes('data-lg-segmented') &&
+  indexHtml.includes('data-lg-slider') &&
+  indexHtml.includes('class="lg-checkbox"'),
+  'home page missing liquid glass hero control hooks'
+);
+assert(
+  archiveHtml.includes('data-liquid-glass="field"') &&
+  archiveHtml.includes('data-liquid-glass="menu"') &&
+  archiveHtml.includes('data-lg-menu'),
+  'archive page missing liquid glass select/menu hooks'
+);
 
 const categoryAttrs = [...archiveHtml.matchAll(/data-categories="([^"]+)"/g)];
 assert(categoryAttrs.length > 0, 'archive items missing data-categories');

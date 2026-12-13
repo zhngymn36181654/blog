@@ -21,12 +21,6 @@
   var mode = 'relight';
   var relightTone = 'light';
 
-  function syncScrolled() {
-    hero.dataset.scrolled = window.scrollY > 12 ? '1' : '0';
-  }
-  syncScrolled();
-  window.addEventListener('scroll', syncScrolled, { passive: true });
-
   function syncTone() {
     hero.dataset.tone = mode === 'layers' ? 'light' : relightTone;
   }
@@ -117,7 +111,10 @@
       if (firstLayerOpen) {
         firstLayerOpen = false;
         tExplode = 0.78;
-        if (explodeInput) explodeInput.value = '78';
+        if (explodeInput) {
+          explodeInput.value = '78';
+          explodeInput.dispatchEvent(new Event('input', { bubbles: true }));
+        }
       }
       kickLayers();
     }

@@ -144,6 +144,10 @@
         if (el !== parent) el.classList.remove('open');
       });
       parent.classList.toggle('open');
+      if (parent.classList.contains('open') && window.LiquidGlass) {
+        var menu = parent.querySelector('.select-options');
+        if (menu) requestAnimationFrame(function () { window.LiquidGlass.refit(menu); });
+      }
       e.stopPropagation();
       return;
     }

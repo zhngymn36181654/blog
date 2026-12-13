@@ -1,18 +1,28 @@
-<% const menuEntries = Object.entries(theme.menu || { Home: '/', Archive: '/archives', About: '/about' }); %>
-<nav class="ac-ln-shell">
+<%
+  const menuEntries = Object.entries(theme.menu || { Home: '/', Archive: '/archives', About: '/about' });
+  function isCurrent(itemPath) {
+    if (itemPath === '/') return is_home();
+    if (itemPath.startsWith('/archives')) return is_archive();
+    if (itemPath.startsWith('/about')) return is_page() && page.path && page.path.startsWith('about');
+    return false;
+  }
+%>
+<nav class="ac-ln-shell" aria-label="主导航">
   <div class="ac-ln-wrapper">
     <div class="ac-ln-content">
 
       <span class="ac-ln-title">
-        <a href="<%- url_for('/') %>">
+        <a href="<%- url_for('/') %>" aria-label="首页">
           <img class="nav-flag" src="<%- url_for('/img/ahjzu-logo.png') %>" alt="Home">
         </a>
       </span>
 
       <div class="ac-ln-menu">
         <ul class="ac-ln-menu-items">
-          <% menuEntries.forEach(([label, path]) => { %>
-          <li class="ac-ln-menu-item"><a class="ac-ln-menu-link" href="<%- url_for(path) %>"><%= label %></a></li>
+          <% menuEntries.forEach(([label, path]) => { const active = isCurrent(path); %>
+          <li class="ac-ln-menu-item">
+            <a class="ac-ln-menu-link" href="<%- url_for(path) %>"<% if (active) { %> aria-current="page"<% } %>><%= label %></a>
+          </li>
           <% }) %>
         </ul>
       </div>

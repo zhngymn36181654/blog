@@ -10,13 +10,13 @@
             <span class="filter-label">筛选</span>
             <div class="filter-group-wrapper">
                 <div class="custom-select" id="select-category">
-                    <div class="select-trigger">
+                    <div class="select-trigger" data-liquid-glass="field" data-lg-interactive>
                         <span class="trigger-text">所有话题</span>
                         <span class="trigger-icon">
-                            <svg width="10" height="6" viewBox="0 0 10 6" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M1 1L5 5L9 1" stroke="#1d1d1f" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                            <svg width="10" height="6" viewBox="0 0 10 6" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M1 1L5 5L9 1" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
                         </span>
                     </div>
-                    <div class="select-options">
+                    <div class="select-options" data-liquid-glass="menu" data-lg-menu>
                         <div class="option-item selected" data-value="all">所有话题</div>
                         <% site.categories.forEach(cat => { %>
                             <div class="option-item" data-value="<%= cat.name %>"><%= cat.name %></div>
@@ -24,13 +24,13 @@
                     </div>
                 </div>
                 <div class="custom-select" id="select-year">
-                    <div class="select-trigger">
+                    <div class="select-trigger" data-liquid-glass="field" data-lg-interactive>
                         <span class="trigger-text">全部年份</span>
                         <span class="trigger-icon">
-                             <svg width="10" height="6" viewBox="0 0 10 6" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M1 1L5 5L9 1" stroke="#1d1d1f" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                             <svg width="10" height="6" viewBox="0 0 10 6" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M1 1L5 5L9 1" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
                         </span>
                     </div>
-                    <div class="select-options">
+                    <div class="select-options" data-liquid-glass="menu" data-lg-menu>
                         <div class="option-item selected" data-value="all">全部年份</div>
                         <% years.forEach(y => { %>
                             <div class="option-item" data-value="<%= y %>"><%= y %></div>
@@ -38,13 +38,13 @@
                     </div>
                 </div>
                 <div class="custom-select" id="select-month">
-                    <div class="select-trigger">
+                    <div class="select-trigger" data-liquid-glass="field" data-lg-interactive>
                         <span class="trigger-text">全部月份</span>
                         <span class="trigger-icon">
-                             <svg width="10" height="6" viewBox="0 0 10 6" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M1 1L5 5L9 1" stroke="#1d1d1f" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                             <svg width="10" height="6" viewBox="0 0 10 6" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M1 1L5 5L9 1" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
                         </span>
                     </div>
-                    <div class="select-options">
+                    <div class="select-options" data-liquid-glass="menu" data-lg-menu>
                         <div class="option-item selected" data-value="all">全部月份</div>
                         <% for (let m=1; m<=12; m++) { %>
                             <div class="option-item" data-value="<%= m %>"><%= m %> 月</div>
@@ -52,7 +52,7 @@
                     </div>
                 </div>
             </div>
-            <button class="filter-reset-btn" id="filter-reset-btn" style="display:none;">重置</button>
+            <button class="filter-reset-btn" id="filter-reset-btn" data-liquid-glass="field" data-lg-interactive style="display:none;">重置</button>
         </div>
 
     </div>
