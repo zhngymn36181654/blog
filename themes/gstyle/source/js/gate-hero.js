@@ -31,7 +31,6 @@
     hero.dataset.tone = mode === 'layers' ? 'light' : relightTone;
   }
 
-  // --- Mode B: 4-Layer RGBA Decomposition Stage ---
   var layerEls = layersStage ? Array.prototype.slice.call(layersStage.querySelectorAll('.gate-hero__layer')) : [];
   var layersLoaded = false;
   var firstLayerOpen = true;
@@ -182,7 +181,6 @@
   measureStack();
   renderLayers();
 
-  // --- Mode A: 5-Channel WebGL Relighting ---
   if (!canvas) return;
   var gl = canvas.getContext('webgl', { alpha: false, antialias: false, depth: false, stencil: false });
   if (!gl) {

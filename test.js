@@ -17,9 +17,63 @@ function walk(dir, ext, out = []) {
 const configYml = fs.readFileSync('_config.yml', 'utf8');
 const rootMatch = configYml.match(/^root:\s*(\S+)/m);
 const root = rootMatch ? rootMatch[1] : '/';
+assert(/^post_asset_folder:\s*true\b/m.test(configYml), '_config.yml must keep post_asset_folder: true');
+assert(/archive_generator:\s*[\r\n]+\s+per_page:\s*0\b/.test(configYml), 'archive_generator.per_page must be 0');
 
-for (const js of [...walk('themes/gstyle/source/js', '.js'), ...walk('themes/gstyle/scripts', '.js')]) {
+const jsFiles = [...walk('themes/gstyle/source/js', '.js'), ...walk('themes/gstyle/scripts', '.js')];
+const cssFiles = walk('themes/gstyle/source/css', '.css');
+const ejsFiles = walk('themes/gstyle/layout', '.ejs');
+
+for (const js of jsFiles) {
   execFileSync(process.execPath, ['--check', js], { stdio: 'inherit' });
+  const src = fs.readFileSync(js, 'utf8');
+  assert(!/\btouch(?:start|move)\b/.test(src), `Desktop-only theme forbids touch handler in ${js}`);
+  assert(!/^\s*(?:\/\/|\/\*)\s*[-=]{3,}/m.test(src), `Remove section-banner comment in ${js}`);
+}
+
+for (const css of cssFiles) {
+  const src = fs.readFileSync(css, 'utf8');
+  assert(!/@media[^{]*\b(?:max|min)-width\b/i.test(src), `Desktop-only theme forbids viewport @media query in ${css}`);
+  assert(!/^\s*\/\*\s*[-=]{3,}/m.test(src), `Remove section-banner comment in ${css}`);
+}
+
+for (const ejs of ejsFiles) {
+  const src = fs.readFileSync(ejs, 'utf8');
+  assert(!/<script[^>]+src=["']https?:\/\//i.test(src), `External script CDN forbidden in ${ejs}`);
+  assert(!/<link[^>]+rel=["']stylesheet["'][^>]+href=["']https?:\/\//i.test(src), `External stylesheet CDN forbidden in ${ejs}`);
+}
+
+assert(walk('source', '.css').length === 0 && walk('source', '.js').length === 0, 'Presentation CSS/JS must live in themes/, not source/');
+
+const helpersJs = fs.readFileSync('themes/gstyle/scripts/helpers.js', 'utf8');
+assert(helpersJs.includes("register('post_cover'"), 'helpers.js must register post_cover helper');
+for (const tpl of ['themes/gstyle/layout/index.ejs', 'themes/gstyle/layout/archive.ejs']) {
+  const src = fs.readFileSync(tpl, 'utf8');
+  assert(src.includes('post_cover('), `${tpl} must resolve covers via post_cover()`);
+  assert(!/\bpost\.cover\b/.test(src), `${tpl} must not bypass post_cover() with post.cover`);
+}
+
+assert(fs.readFileSync('themes/gstyle/layout/partials/nav.ejs', 'utf8').includes('theme.menu'), 'nav.ejs must read theme.menu');
+const mainCss = fs.readFileSync('themes/gstyle/source/css/main.css', 'utf8');
+assert(!/(^|\n)\s*header\s*\{[^}]*position:\s*sticky/m.test(mainCss), 'Sticky header must stay scoped to body > header');
+const liquidGlassJs = fs.readFileSync('themes/gstyle/source/js/liquid-glass.js', 'utf8');
+assert(liquidGlassJs.includes('--lg-filter') && liquidGlassJs.includes('liquid-glass-active'), 'liquid-glass.js must expose --lg-filter and .liquid-glass-active');
+
+const postFiles = walk('source/_posts', '.md');
+assert(postFiles.length > 0, 'No posts found in source/_posts');
+for (const postFile of postFiles) {
+  const raw = fs.readFileSync(postFile, 'utf8');
+  const fmMatch = raw.match(/^---\r?\n([\s\S]*?)\r?\n---/);
+  assert(fmMatch, `Missing YAML front-matter in ${postFile}`);
+  const fm = fmMatch[1];
+  assert(/^title:\s*\S+/m.test(fm), `Missing title in ${postFile}`);
+  assert(/^date:\s*\d{4}-\d{1,2}-\d{1,2}/m.test(fm), `Missing/invalid date in ${postFile}`);
+  assert(/^categories:\s*(?:\r?\n\s*-\s*\S+|\S+)/m.test(fm), `Missing categories in ${postFile}`);
+  const coverMatch = fm.match(/^cover:\s*(\S+)/m);
+  if (coverMatch) {
+    const coverPath = path.join(path.dirname(postFile), path.basename(postFile, '.md'), coverMatch[1]);
+    assert(fs.existsSync(coverPath), `Missing cover asset ${coverPath} for ${postFile}`);
+  }
 }
 
 const readPublic = rel => fs.readFileSync(path.join('public', rel), 'utf8');
@@ -55,8 +109,17 @@ for (const file of htmlFiles) {
 }
 
 assert(!fs.existsSync('public/archives/page'), 'Unexpected archive pagination directory');
-assert(!indexHtml.match(/<head>[\s\S]*?<\/head>/)[0].includes('watchface'), 'watchface leaked into <head>');
-assert(!indexHtml.match(/<head>[\s\S]*?<\/head>/)[0].includes('gate-hero'), 'gate-hero leaked into <head>');
+const nonGlobalAssets = [
+  ...cssFiles.map(f => path.basename(f)).filter(f => f !== 'main.css' && f !== 'archive.css'),
+  ...walk('themes/gstyle/source/js', '.js').map(f => path.basename(f)).filter(f => f !== 'archive.js' && f !== 'liquid-glass.js')
+];
+const headPages = [indexHtml, archiveHtml, aboutHtml];
+for (const html of headPages) {
+  const head = html.match(/<head>[\s\S]*?<\/head>/)[0];
+  for (const asset of nonGlobalAssets) {
+    assert(!head.includes(asset), `Self-contained partial asset ${asset} leaked into <head>`);
+  }
+}
 assert(indexHtml.includes('id="gateHero"') && indexHtml.includes('id="gateHeroCanvas"'), 'gate-hero WebGL canvas missing on home page');
 assert(indexHtml.includes('data-mode-btn="layers"') && indexHtml.includes('id="gateHeroExplode"'), 'gate-hero dual-mode controls missing');
 assert(indexHtml.includes('ahjzu-logo.png') && fs.existsSync('public/img/ahjzu-logo.png'), 'ahjzu logo missing');
@@ -72,6 +135,7 @@ assert(!aboutHtml.includes('liquid-glass.js'), 'liquid-glass should be disabled 
 const samplePostFile = walk('public/2026', '.html')[0];
 assert(samplePostFile && !fs.readFileSync(samplePostFile, 'utf8').includes('liquid-glass.js'), 'liquid-glass should be disabled on post pages');
 assert(indexHtml.includes('liquid-glass.js'), 'liquid-glass should remain enabled on home page');
+assert(archiveHtml.includes('liquid-glass.js'), 'liquid-glass should remain enabled on archive page');
 
 const categoryAttrs = [...archiveHtml.matchAll(/data-categories="([^"]+)"/g)];
 assert(categoryAttrs.length > 0, 'archive items missing data-categories');
@@ -88,4 +152,4 @@ for (const src of extractImgs(indexHtml)) {
   assert(archiveImgs.has(src), `Home cover missing in archive: ${src}`);
 }
 
-console.log(`PASS (${htmlFiles.length} pages, ${imgCount} local images, ${desktopLinks.length} nav links verified)`);
+console.log(`PASS (${postFiles.length} posts, ${htmlFiles.length} pages, ${imgCount} local images, ${desktopLinks.length} nav links verified)`);
