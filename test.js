@@ -167,6 +167,10 @@ for (const tex of [
 }
 assert(aboutHtml.includes('class="page-markdown"') && aboutHtml.includes('郑一鸣'), 'about markdown content missing');
 assert(!aboutHtml.includes('liquid-glass.js'), 'liquid-glass should be disabled on about page');
+const garminHtml = readPublic('garmin/index.html');
+assert(garminHtml.includes('id="garminApp"') && garminHtml.includes('css/garmin.css') && garminHtml.includes('js/garmin.js'), 'garmin page missing self-contained hooks');
+assert(!garminHtml.includes('liquid-glass.js'), 'liquid-glass should be disabled on garmin page');
+assert(fs.existsSync('public/garmin/data.json'), 'garmin static data.json missing from public/');
 const samplePostFile = walk('public/2026', '.html')[0];
 assert(samplePostFile && !fs.readFileSync(samplePostFile, 'utf8').includes('liquid-glass.js'), 'liquid-glass should be disabled on post pages');
 assert(indexHtml.includes('liquid-glass.js'), 'liquid-glass should remain enabled on home page');

@@ -3,6 +3,7 @@
   function isCurrent(itemPath) {
     if (itemPath === '/') return is_home();
     if (itemPath.startsWith('/archives')) return is_archive();
+    if (itemPath.startsWith('/garmin')) return is_page() && page.path && page.path.startsWith('garmin');
     if (itemPath.startsWith('/about')) return is_page() && page.path && page.path.startsWith('about');
     return false;
   }

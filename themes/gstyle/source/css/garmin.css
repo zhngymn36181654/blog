@@ -1,0 +1,269 @@
+.garmin-page {
+  --g-surface: #f8f9fb;
+  --g-line: #e3e6ec;
+  --g-ink: #1d1d1f;
+  --g-muted: #64748b;
+  --g-good: #0f766e;
+  --g-steady: #1d4ed8;
+  --g-warn: #b45309;
+  --g-bad: #be123c;
+  --g-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  max-width: var(--content-width, 980px);
+  margin: 0 auto;
+  padding: 28px var(--content-padding-x, 22px) 64px;
+  color: var(--g-ink);
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+.garmin-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  padding-bottom: 14px;
+  border-bottom: 1px solid var(--g-line);
+  margin-bottom: 24px;
+}
+
+.garmin-title-group {
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+}
+
+.garmin-page h1 {
+  font-size: 18px;
+  font-weight: 600;
+  margin: 0;
+  letter-spacing: -0.2px;
+}
+
+.garmin-page h2 {
+  font-size: 15px;
+  font-weight: 600;
+  margin: 0 0 12px;
+}
+
+.garmin-page h3 {
+  font-size: 13px;
+  font-weight: 600;
+  margin: 0;
+}
+
+.garmin-muted { color: var(--g-muted); }
+.garmin-small { font-size: 12.5px; }
+.garmin-num { font-family: var(--g-mono); font-variant-numeric: tabular-nums; }
+
+.garmin-controls {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.garmin-controls select,
+.garmin-sync-link {
+  font: inherit;
+  font-size: 13px;
+  color: var(--g-ink);
+  background: #ffffff;
+  border: 1px solid #cfd6e0;
+  border-radius: 4px;
+  padding: 5px 10px;
+  line-height: 1.4;
+}
+
+.garmin-sync-link:hover,
+.garmin-controls select:hover {
+  background: var(--g-surface);
+  border-color: #94a3b8;
+}
+
+.garmin-section { margin-bottom: 32px; }
+
+.garmin-summary {
+  padding-bottom: 22px;
+  border-bottom: 1px solid var(--g-line);
+}
+
+.garmin-headline-row {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 14px;
+}
+
+.garmin-headline {
+  font-size: 20px;
+  font-weight: 600;
+  margin: 0;
+  letter-spacing: -0.2px;
+}
+
+.garmin-advice {
+  margin: 0 0 18px;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.garmin-advice li {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  padding: 8px 12px;
+  background: var(--g-surface);
+  border-left: 3px solid var(--g-line);
+  font-size: 14px;
+}
+
+.garmin-advice li.good { border-left-color: var(--g-good); }
+.garmin-advice li.steady { border-left-color: var(--g-steady); }
+.garmin-advice li.warn { border-left-color: var(--g-warn); }
+.garmin-advice li.bad { border-left-color: var(--g-bad); }
+
+.garmin-advice-tag {
+  font-weight: 600;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.garmin-states {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 10px 16px;
+  padding-top: 14px;
+  border-top: 1px solid var(--g-line);
+}
+
+.garmin-state {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.garmin-state-label { font-size: 12px; color: var(--g-muted); }
+.garmin-state-val { font-size: 13.5px; font-weight: 500; }
+
+.g-good { color: var(--g-good); }
+.g-steady { color: var(--g-steady); }
+.g-warn { color: var(--g-warn); }
+.g-bad { color: var(--g-bad); }
+.g-muted { color: var(--g-muted); }
+
+.garmin-charts {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 28px 32px;
+}
+
+.garmin-chart-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 10px;
+  margin-bottom: 6px;
+}
+
+.garmin-legend {
+  display: flex;
+  gap: 10px;
+  font-size: 11.5px;
+  color: var(--g-muted);
+}
+
+.garmin-legend i {
+  display: inline-block;
+  width: 10px;
+  height: 2px;
+  vertical-align: middle;
+  margin-right: 4px;
+}
+
+.garmin-chart-sub {
+  font-size: 12px;
+  color: var(--g-muted);
+  margin: 0 0 8px;
+}
+
+.garmin-chart-box svg {
+  width: 100%;
+  height: auto;
+  display: block;
+  overflow: visible;
+}
+
+.garmin-tabs {
+  display: flex;
+  gap: 18px;
+  border-bottom: 1px solid var(--g-line);
+  margin-bottom: 10px;
+}
+
+.garmin-tab {
+  background: none;
+  border: none;
+  border-bottom: 2px solid transparent;
+  padding: 6px 0;
+  color: var(--g-muted);
+  font: inherit;
+  font-size: 13.5px;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.garmin-tab:hover {
+  color: var(--g-ink);
+  border-bottom-color: #cbd5e1;
+}
+
+.garmin-tab.active {
+  color: var(--g-ink);
+  border-bottom-color: var(--g-ink);
+}
+
+.garmin-table-wrap { overflow-x: auto; }
+
+.garmin-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13px;
+}
+
+.garmin-table th,
+.garmin-table td {
+  text-align: left;
+  padding: 7px 10px 7px 0;
+  border-bottom: 1px solid var(--g-line);
+  white-space: nowrap;
+}
+
+.garmin-table th {
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--g-muted);
+}
+
+.garmin-table tbody tr.clickable { cursor: pointer; }
+.garmin-table tbody tr.clickable:hover td { background: var(--g-surface); }
+.garmin-table tbody tr.active td { background: #f1f5f9; font-weight: 500; }
+
+.garmin-tip {
+  position: fixed;
+  z-index: 1200;
+  pointer-events: none;
+  background: #111827;
+  color: #f8fafc;
+  padding: 7px 10px;
+  border-radius: 4px;
+  font-size: 12px;
+  line-height: 1.5;
+  max-width: 240px;
+}
+
+.garmin-empty {
+  padding: 40px 0;
+  color: var(--g-muted);
+}

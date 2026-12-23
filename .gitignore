@@ -8,3 +8,4 @@ public/
 _multiconfig.yml
 .vercel
 .claude/
+source/garmin/data.json
