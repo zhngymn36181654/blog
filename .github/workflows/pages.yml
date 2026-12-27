@@ -32,7 +32,11 @@ jobs:
       - name: Sync Garmin data
         env:
           GARMIN_PERSONAL_API_KEY: ${{ secrets.GARMIN_PERSONAL_API_KEY }}
-        run: python3 tools/sync_garmin.py --out source/garmin/data.json
+        run: |
+          python3 tools/sync_garmin.py --out source/garmin/data.json || {
+            echo "Garmin sync failed; writing placeholder data"
+            GARMIN_PERSONAL_API_KEY="" python3 tools/sync_garmin.py --out source/garmin/data.json
+          }
 
       - run: npx hexo clean && npx hexo generate
 
