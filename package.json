@@ -7,6 +7,7 @@
     "clean": "hexo clean",
     "deploy": "hexo deploy",
     "server": "hexo server",
+    "start": "node server.js",
     "test": "hexo generate && node test.js"
   },
   "hexo": {
